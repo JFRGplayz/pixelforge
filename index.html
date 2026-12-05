@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PIXELFORGE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- HEADER -->
+
+        <header id="header">
+
+            <div id="brand">
+                <div id="brand-icon">P</div>
+                <div id="brand-name">
+                    <h1>PIXELFORGE</h1>
+                    <span>PIXEL ART STUDIO</span>
+                </div>
+            </div>
+
+            <div id="project-info">
+                <span id="project-name">Untitled Project</span>
+                <span id="project-status">Unsaved</span>
+            </div>
+
+            <div id="header-actions">
+                <button id="undo-button" title="Undo">↶</button>
+                <button id="redo-button" title="Redo">↷</button>
+                <button id="save-button">SAVE</button>
+                <button id="export-button">EXPORT PNG</button>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main id="workspace">
+
+            <!-- LEFT TOOLBAR -->
+
+            <aside id="toolbar">
+
+                <div class="toolbar-section">
+                    <span class="section-label">TOOLS</span>
+
+                    <button class="tool-button active" id="pencil-tool" title="Pencil">
+                        ✎
+                    </button>
+
+                    <button class="tool-button" id="eraser-tool" title="Eraser">
+                        ◩
+                    </button>
+
+                    <button class="tool-button" id="fill-tool" title="Fill">
+                        ▧
+                    </button>
+
+                    <button class="tool-button" id="eyedropper-tool" title="Eyedropper">
+                        ◉
+                    </button>
+                </div>
+
+                <div class="toolbar-section">
+                    <span class="section-label">VIEW</span>
+
+                    <button class="tool-button" id="grid-toggle" title="Toggle grid">
+                        ▦
+                    </button>
+
+                    <button class="tool-button" id="zoom-out" title="Zoom out">
+                        −
+                    </button>
+
+                    <button class="tool-button" id="zoom-in" title="Zoom in">
+                        +
+                    </button>
+                </div>
+
+            </aside>
+
+
+            <!-- CANVAS AREA -->
+
+            <section id="canvas-area">
+
+                <div id="canvas-header">
+                    <span>CANVAS</span>
+                    <span id="canvas-dimensions">32 × 32</span>
+                </div>
+
+                <div id="canvas-container">
+
+                    <canvas id="pixel-canvas" width="32" height="32"></canvas>
+
+                </div>
+
+                <div id="canvas-footer">
+                    <span id="cursor-position">X: -- Y: --</span>
+                    <span id="zoom-level">100%</span>
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDEBAR -->
+
+            <aside id="sidebar">
+
+                <!-- COLOUR PANEL -->
+
+                <section class="panel" id="colour-panel">
+
+                    <h2>COLOUR</h2>
+
+                    <div id="current-colour">
+                        <input type="color" id="colour-picker" value="#e58b45">
+
+                        <div>
+                            <span class="field-label">HEX VALUE</span>
+                            <input type="text" id="hex-input" value="#e58b45">
+                        </div>
+                    </div>
+
+                    <div id="palette-container">
+                        <span class="field-label">PALETTE</span>
+
+                        <div id="palette">
+                            <button class="palette-colour" style="background:#e58b45"></button>
+                            <button class="palette-colour" style="background:#f0c674"></button>
+                            <button class="palette-colour" style="background:#a3be8c"></button>
+                            <button class="palette-colour" style="background:#88c0d0"></button>
+                            <button class="palette-colour" style="background:#81a1c1"></button>
+                            <button class="palette-colour" style="background:#b48ead"></button>
+                            <button class="palette-colour" style="background:#bf616a"></button>
+                            <button class="palette-colour" style="background:#d8dee9"></button>
+                            <button class="palette-colour" style="background:#2e3440"></button>
+                            <button class="palette-colour" style="background:#000000"></button>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- BRUSH PANEL -->
+
+                <section class="panel" id="brush-panel">
+
+                    <h2>BRUSH</h2>
+
+                    <label for="brush-size">Brush size</label>
+
+                    <select id="brush-size">
+                        <option value="1">1 px</option>
+                        <option value="2">2 px</option>
+                        <option value="3">3 px</option>
+                        <option value="4">4 px</option>
+                    </select>
+
+                </section>
+
+
+                <!-- CANVAS SETTINGS -->
+
+                <section class="panel" id="settings-panel">
+
+                    <h2>CANVAS SETTINGS</h2>
+
+                    <label for="canvas-width">Width</label>
+                    <input type="number" id="canvas-width" value="32" min="8" max="256">
+
+                    <label for="canvas-height">Height</label>
+                    <input type="number" id="canvas-height" value="32" min="8" max="256">
+
+                    <button id="resize-canvas">RESIZE CANVAS</button>
+
+                </section>
+
+
+                <!-- LAYERS PANEL -->
+
+                <section class="panel" id="layers-panel">
+
+                    <h2>LAYERS</h2>
+
+                    <div id="layer-list">
+                        <div class="layer-item active">
+                            <span>◈</span>
+                            <span>Layer 1</span>
+                        </div>
+                    </div>
+
+                    <button id="add-layer">+ ADD LAYER</button>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+
+        <!-- STATUS BAR -->
+
+        <footer id="status-bar">
+            <span>PIXELFORGE v1.0</span>
+            <span>READY</span>
+        </footer>
+
+    </div>
+
+    <script src="js/history.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
